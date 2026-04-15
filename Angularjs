@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+  <title>AngularJS Filters Example</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+  <h2>AngularJS Filters</h2>
+
+  <!-- Uppercase & Lowercase -->
+  <p><b>Uppercase:</b> {{ name | uppercase }}</p>
+  <p><b>Lowercase:</b> {{ name | lowercase }}</p>
+
+  <!-- Currency -->
+  <p><b>Salary:</b> {{ salary | currency:'₹' }}</p>
+
+  <!-- Date -->
+  <p><b>Today:</b> {{ today | date:'dd/MM/yyyy' }}</p>
+
+  <!-- Number -->
+  <p><b>Number:</b> {{ pi | number:2 }}</p>
+
+  <hr>
+
+  <!-- Filter & OrderBy -->
+  <input type="text" ng-model="searchText" placeholder="Search name">
+
+  <ul>
+    <li ng-repeat="x in students | filter:searchText | orderBy:'name'">
+      {{ x.name }} - {{ x.age }}
+    </li>
+  </ul>
+
+<script>
+  var app = angular.module("myApp", []);
+
+  app.controller("myCtrl", function($scope) {
+    $scope.name = "AngularJS";
+    $scope.salary = 25000;
+    $scope.today = new Date();
+    $scope.pi = 3.14159;
+
+    $scope.students = [
+      { name: "Rahul", age: 22 },
+      { name: "Anita", age: 21 },
+      { name: "Saurabh", age: 23 },
+      { name: "Neha", age: 20 }
+    ];
+  });
+</script>
+
+</body>
+</html>
+Practical 8
