@@ -1,0 +1,116 @@
+
+1. Introduction
+In AngularJS, filters are used to format and transform data before displaying it in the view (HTML). They improve readability and presentation of data without modifying the original data.
+2. Definition
+Filters are functions that process input data and return formatted output for display in the user interface.
+3. Syntax
+HTML
+{{ expression | filterName : parameter }}
+4. Features of Filters
+Use pipe (|) symbol
+Support parameters
+Can be chained
+Do not change original data
+Used in HTML templates
+📌 5. Built-in Filters with Usages
+5.1 🔤 uppercase Filter
+Description: Converts text to uppercase.
+Example:
+HTML
+{{ 'angular' | uppercase }}
+Usages:
+Display headings or titles in capital letters.
+Highlight important text like usernames or labels.
+5.2 🔡 lowercase Filter
+Description: Converts text to lowercase.
+Example:
+HTML
+{{ 'HELLO' | lowercase }}
+Usages:
+Normalize user input (emails, usernames).
+Maintain consistent text formatting.
+5.3 🔢 number Filter
+Description: Formats numbers with commas and decimals.
+Example:
+HTML
+{{ 12345.678 | number:2 }}
+Usages:
+Display financial or statistical data.
+Format large numbers for readability.
+5.4 💰 currency Filter
+Description: Formats numbers as currency.
+Example:
+HTML
+{{ 5000 | currency:'₹' }}
+Usages:
+Show product prices in e-commerce apps.
+Display salary, billing, or transaction amounts.
+5.5 📅 date Filter
+Description: Formats date into readable formats.
+Example:
+HTML
+{{ today | date:'dd/MM/yyyy' }}
+Usages:
+Display current date in user-friendly format.
+Show event dates, deadlines, or timestamps.
+5.6 🔍 filter Filter
+Description: Filters array based on condition.
+Example:
+HTML
+{{ students | filter:'John' }}
+Usages:
+Search functionality in lists or tables.
+Filter data based on user input.
+5.7 🔀 orderBy Filter
+Description: Sorts array data.
+Example:
+HTML
+{{ students | orderBy:'name' }}
+Usages:
+Sort students by name or marks.
+Arrange products by price or rating.
+5.8 🔢 limitTo Filter
+Description: Limits number of items.
+Example:
+HTML
+{{ numbers | limitTo:3 }}
+Usages:
+Show limited items in preview lists.
+Implement pagination or “Top N” results.
+5.9 🧾 json Filter
+Description: Converts object to JSON string.
+Example:
+HTML
+{{ obj | json }}
+Usages:
+Debugging application data.
+Viewing object structure during development.
+5.10 ⚙️ Custom Filter
+Description: User-defined filter.
+Example:
+JavaScript
+app.filter('reverse', function() {
+  return function(input) {
+    return input.split('').reverse().join('');
+  };
+});
+Usages:
+Create application-specific formatting (e.g., reverse text).
+Handle complex transformations not covered by built-in filters.
+🔗 6. Chaining Filters
+Multiple filters can be applied together.
+HTML
+{{ amount | currency:'₹' | uppercase }}
+✅ 7. Advantages
+Improves UI readability
+Keeps code clean
+Easy to use and reusable
+Reduces logic in controllers
+⚠️ 8. Limitations
+Only for display
+Cannot modify actual data
+Excessive use may reduce performance
+🔄 9. AngularJS vs Modern Angular
+In modern Angular:
+Filters are replaced by Pipes
+Similar syntax but more powerful
