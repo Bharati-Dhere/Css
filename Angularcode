@@ -1,0 +1,70 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './app.html',
+  styleUrls: ['./app.css']
+})
+export class AppComponent {
+
+  name: string = 'Angular';
+  salary: number = 25000;
+  today: Date = new Date();
+  pi: number = 3.14159;
+
+  searchText: string = '';
+
+  students = [
+    { name: 'Rahul', age: 22 },
+    { name: 'Anita', age: 21 },
+    { name: 'Saurabh', age: 23 },
+    { name: 'Neha', age: 20 }
+  ];
+}
+In app.ts
+
+<h2>Angular 17 Pipes Example</h2>
+
+<!-- Uppercase & Lowercase -->
+<p><b>Uppercase:</b> {{ name | uppercase }}</p>
+<p><b>Lowercase:</b> {{ name | lowercase }}</p>
+
+<!-- Currency -->
+<p><b>Salary:</b> {{ salary | currency:'INR' }}</p>
+
+<!-- Date -->
+<p><b>Today:</b> {{ today | date:'dd/MM/yyyy' }}</p>
+
+<!-- Number -->
+<p><b>Number:</b> {{ pi | number:'1.2-2' }}</p>
+
+<hr>
+
+<input type="text" [(ngModel)]="searchText" placeholder="Search name">
+
+<ul>
+  <li *ngFor="let s of students | slice:0:students.length">
+    <span *ngIf="s.name.toLowerCase().includes(searchText.toLowerCase())">
+      {{ s.name }} - {{ s.age }}
+    </span>
+  </li>
+</ul>
+In app.html
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  color: #1976d2;
+}
+
+input {
+  padding: 6px;
+  margin-bottom: 10px;
+}
+In app.css
